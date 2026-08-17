@@ -78,14 +78,14 @@ jobs:
       contents: write
     steps:
       - name: "Manual Update"
-        uses: BobDotCom/OPRFAssetUpdater@v0.10
+        uses: BobDotCom/OPRFAssetUpdater@v0.12
         if: "${{ github.event_name == 'workflow_dispatch' }}"
         with:
           include: ${{ inputs.include }}
           exclude: ${{ inputs.exclude }}
           compatibility: ${{ inputs.compatibility }}
       - name: "Scheduled Update"
-        uses: BobDotCom/OPRFAssetUpdater@v0.10
+        uses: BobDotCom/OPRFAssetUpdater@v0.12
         if: "${{ github.event_name != 'workflow_dispatch' }}"
 
 ```
@@ -109,7 +109,7 @@ then create a manual workflow run (See [Step 4](#step-4)), and select the "major
 ## Advanced Usage
 The following is an extended example with all available options.
 ```yaml
-- uses: BobDotCom/oprf-asset-updater@v0.10
+- uses: BobDotCom/oprf-asset-updater@v0.12
   with:
     # Optional. Local branch to checkout and apply changes to
     # Default: Default branch ("")
@@ -143,6 +143,12 @@ The following is an extended example with all available options.
     # Optional. Fail if local file versions are newer than remote
     # Default: "false"
     strict: 'false'
+
+    # Optional. Automatically update the last_updated key in the version file after this amount of days, 
+    #   even when no changes have been made. This helps prevent github from disabling actions on inactive 
+    #   repositories after 60 days. Set to 0 for always or -1 for never.
+    # Default: "30"
+    update_timestamp_after: '14'
 
     # Optional. The title of the commit that is made
     # Default: "Auto-Update Shared Files"
